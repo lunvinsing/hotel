@@ -1,10 +1,12 @@
 @extends('layouts.app')
 
+@section('title', 'Register | Hotelier')
+
 @section('content')
-<div class="container">
+<div class="container-xxl py-5">
     <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
+        <div class="col-lg-7 col-md-9">
+            <div class="card shadow-sm">
                 <div class="card-header">{{ __('Register') }}</div>
 
                 <div class="card-body">
@@ -40,6 +42,23 @@
                         </div>
 
                         <div class="row mb-3">
+                            <label for="role" class="col-md-4 col-form-label text-md-end">{{ __('Account Type') }}</label>
+
+                            <div class="col-md-6">
+                                <select id="role" class="form-select @error('role') is-invalid @enderror" name="role" required>
+                                    <option value="user" @selected(old('role', 'user') === 'user')>{{ __('User') }}</option>
+                                    <option value="property_owner" @selected(old('role') === 'property_owner')>{{ __('Property Owner') }}</option>
+                                </select>
+
+                                @error('role')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
                             <label for="password" class="col-md-4 col-form-label text-md-end">{{ __('Password') }}</label>
 
                             <div class="col-md-6">
@@ -66,6 +85,9 @@
                                 <button type="submit" class="btn btn-primary">
                                     {{ __('Register') }}
                                 </button>
+                                <div class="mt-2">
+                                    Already registered? <a href="{{ route('login') }}">Sign in</a>
+                                </div>
                             </div>
                         </div>
                     </form>

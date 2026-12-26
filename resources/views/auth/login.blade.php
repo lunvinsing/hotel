@@ -1,10 +1,12 @@
 @extends('layouts.app')
 
+@section('title', 'Login | Hotelier')
+
 @section('content')
-<div class="container">
+<div class="container-xxl py-5">
     <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
+        <div class="col-lg-6 col-md-8">
+            <div class="card shadow-sm">
                 <div class="card-header">{{ __('Login') }}</div>
 
                 <div class="card-body">
@@ -62,6 +64,9 @@
                                         {{ __('Forgot Your Password?') }}
                                     </a>
                                 @endif
+                                <div class="mt-2">
+                                    New to Hotelier? <a href="{{ route('register') }}">Create an account</a>
+                                </div>
                             </div>
                         </div>
                     </form>
